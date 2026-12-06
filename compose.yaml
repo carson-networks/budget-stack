@@ -69,7 +69,7 @@ services:
 
   budget-server:
     <<: *budget-server
-    image: ghcr.io/carson-networks/budget-server:v0.19.0
+    image: ghcr.io/carson-networks/budget-server:v0.30.0@sha256:19443e1fb507444020951d0971699cc202f085bf2b9d7f34059b2a4e493c0bb1
     profiles: [release]
     # default: reachable from edge and gives Plaid egress.
     networks:
