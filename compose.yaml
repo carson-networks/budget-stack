@@ -62,7 +62,7 @@ services:
   # Pinned releases: `make start`.
   web:
     <<: *web
-    image: ghcr.io/carson-networks/budget:v0.3.0
+    image: ghcr.io/carson-networks/budget:v0.39.0@sha256:4cf84d6821fd9c5f754dc424c94b98f9fe6d70b36306db7c6de8f654aba961e6
     profiles: [release]
     networks:
       - frontend
