@@ -12,8 +12,11 @@
 		respond "ok" 200
 	}
 
-	# Blocks DNS rebinding: only serve hostnames this deployment names.
-	@foreign_host not host {$SITE_HOSTS}
+	# Blocks DNS rebinding: only serve configured hosts or local/private addresses.
+	@foreign_host {
+		not host {$SITE_HOSTS}
+		not header_regexp Host ^((127\.\d+\.\d+\.\d+|10\.\d+\.\d+\.\d+|172\.(1[6-9]|2\d|3[0-1])\.\d+\.\d+|192\.168\.\d+\.\d+|169\.254\.\d+\.\d+|\[::1\]|[a-zA-Z0-9-]+\.local)(:\d+)?)$
+	}
 	handle @foreign_host {
 		respond "Forbidden" 403
 	}

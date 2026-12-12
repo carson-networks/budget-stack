@@ -41,7 +41,7 @@ services:
     volumes:
       - ./Caddyfile:/etc/caddy/Caddyfile:ro
     ports:
-      - "127.0.0.1:8080:8080"
+      - "8080:8080"
     networks:
       - default
       - frontend
@@ -62,14 +62,14 @@ services:
   # Pinned releases: `make start`.
   web:
     <<: *web
-    image: ghcr.io/carson-networks/budget:v0.3.0
+    image: ghcr.io/carson-networks/budget:v0.42.0
     profiles: [release]
     networks:
       - frontend
 
   budget-server:
     <<: *budget-server
-    image: ghcr.io/carson-networks/budget-server:v0.19.0
+    image: ghcr.io/carson-networks/budget-server:v0.33.0
     profiles: [release]
     # default: reachable from edge and gives Plaid egress.
     networks:
@@ -97,7 +97,7 @@ services:
       db: {}
 
   postgres:
-    image: postgres:18.6
+    image: postgres:18.7
     restart: unless-stopped
     environment:
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}
@@ -105,6 +105,8 @@ services:
       - postgres-data:/var/lib/postgresql
     networks:
       - db
+      # Required alongside ports: Docker won't publish ports on an internal-only network
+      - default
     security_opt:
       - no-new-privileges:true
     healthcheck:
@@ -112,6 +114,9 @@ services:
       interval: 10s
       timeout: 5s
       retries: 5
+    # Not for production, mainly for db debugging
+    ports:
+      - "5454:5432"
 
 networks:
   frontend:
