@@ -34,7 +34,7 @@ x-budget-server: &budget-server
 
 services:
   edge:
-    image: caddy:2.11.9-alpine
+    image: caddy:2.11.9-alpine@sha256:003a97808e781aa9f7e75cc2f43d34d461099031faf5e20faefb9f61126836f0
     restart: unless-stopped
     environment:
       SITE_HOSTS: ${SITE_HOSTS:-localhost 127.0.0.1}
@@ -62,14 +62,14 @@ services:
   # Pinned releases: `make start`.
   web:
     <<: *web
-    image: ghcr.io/carson-networks/budget:v0.42.0
+    image: ghcr.io/carson-networks/budget:v0.42.0@sha256:c331991b7548151005315644493bf51fcf6882a20af68fb12a64dfe2bb839377
     profiles: [release]
     networks:
       - frontend
 
   budget-server:
     <<: *budget-server
-    image: ghcr.io/carson-networks/budget-server:v0.33.0
+    image: ghcr.io/carson-networks/budget-server:v0.33.0@sha256:205249f16ead4838c6073151825f367187aacb38e5701831e3e8a5974be8d13f
     profiles: [release]
     # default: reachable from edge and gives Plaid egress.
     networks:
@@ -97,7 +97,7 @@ services:
       db: {}
 
   postgres:
-    image: postgres:18.7
+    image: postgres:18.7@sha256:d1c808ec33bc29f4c3cc461e6fb551b6c3573efa740e807b65834d349df1959d
     restart: unless-stopped
     environment:
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}
